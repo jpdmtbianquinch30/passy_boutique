@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=2"><link rel="apple-touch-icon" href="favicon-192.png?v=2"><meta name="theme-color" content="#1f6b49"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Catalogue tissus : filtres compacts et adaptés au mobile */
 .tf{display:grid;gap:12px;margin:18px 0 14px;padding:16px;border:1px solid rgba(31,107,73,.16);border-radius:18px;background:rgba(245,245,220,.42)}
 .tf-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:start}
@@ -16,8 +16,160 @@
 .qty button{min-width:30px;min-height:30px}
 @media(max-width:600px){.tf-row{grid-template-columns:1fr;gap:6px}.tf{padding:12px}.chip.sm{font-size:.78rem;padding:7px 8px}.tcount{align-items:flex-start}}
 
-</style></head><body>
-<title>PASSY Boutique</title>
+</style>
+<style>
+/* PASSY refinement — luxe discret, navigation fluide et priorité au mobile */
+:root{--r:18px;scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.005em}
+.top{box-shadow:0 5px 22px rgba(20,45,30,.045);backdrop-filter:blur(14px)}
+.top .in{min-height:76px;gap:12px}
+.brand{display:flex;align-items:center;min-width:0}
+.logo{height:48px;width:auto;max-width:145px;object-fit:contain;display:block;background:transparent!important;padding:0!important;border-radius:0!important}
+.hero{padding-block:clamp(18px,4vw,44px) 24px}
+.banner{border-radius:clamp(12px,2vw,24px);box-shadow:0 18px 50px rgba(20,45,30,.09)}
+.filters{gap:8px;margin:10px 0 18px}
+.chip{transition:background .18s ease,border-color .18s ease,transform .18s ease;min-height:42px}
+.chip:hover,.btn:hover,.cartbtn:hover{transform:translateY(-1px)}
+.group{margin-top:28px;gap:14px}
+.group h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.025em}
+.card{border-radius:18px;box-shadow:0 4px 18px rgba(24,45,31,.045);transition:transform .22s ease,box-shadow .22s ease}
+.card:hover{box-shadow:0 14px 32px rgba(24,45,31,.11);transform:translateY(-3px)}
+.card .body{padding:14px}
+.card h3{letter-spacing:-.015em}
+.btn,.cartbtn,select,input,textarea{transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.btn.primary{box-shadow:0 5px 14px rgba(31,107,73,.15)}
+.tf{display:block;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 4px 18px rgba(24,45,31,.035)}
+.tf-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.tf-top strong{display:block;font-size:15px;color:var(--ink)}
+.tf-top small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.tf-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tf-controls label{font-size:12px;font-weight:700;color:var(--muted);gap:6px;min-width:0}
+.tf-controls select{font-size:14px;min-width:0;background:var(--bg);border-radius:12px}
+.tcount{font-size:13px;color:var(--muted);margin:8px 2px 12px}
+.tcount .link,.tf-top .link{font-size:13px;white-space:nowrap;min-height:32px;padding:4px 0}
+.card.tissu .meters{padding:9px 12px}
+.card.tissu .meters>span{font-size:12px;color:var(--muted)}
+@media(min-width:900px){.top .in{min-height:82px}.grid{gap:22px}.wrap{padding-bottom:80px}}
+@media(min-width:600px) and (max-width:899px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hero{padding-top:24px}}
+@media(max-width:599px){
+ .in,.wrap{padding-left:14px;padding-right:14px}
+ .top .in{min-height:64px;padding-block:7px;gap:8px}
+ .logo{height:39px;max-width:118px}
+ .brand{font-size:18px;letter-spacing:.12em}
+ .cartbtn{min-height:42px;padding:0 11px}
+ .hero{padding-block:14px 18px;gap:12px}
+ .mark{font-size:clamp(42px,12vw,72px)}
+ .banner{border-radius:13px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 8px;margin:6px 0 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .filters::-webkit-scrollbar{display:none}
+ .chip{flex:0 0 auto;min-height:40px;padding:0 13px;font-size:13px}
+ .group{margin-top:22px;gap:12px}
+ .group h2{font-size:22px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{border-radius:14px}
+ .card .body{padding:10px;gap:7px}
+ .card h3{font-size:14px}
+ .desc{font-size:12px;-webkit-line-clamp:2}
+ .price{font-size:14px}
+ .acts{gap:6px}
+ .acts .btn{min-height:40px;border-radius:10px;padding:0 8px}
+ .card.tissu .meters{padding:7px 8px;gap:4px}
+ .qty{gap:5px}
+ .qty button{min-width:28px;min-height:28px;padding:0 6px}
+ .qty output{font-size:13px}
+ .tf{padding:12px;border-radius:15px;margin:10px 0}
+ .tf-top{align-items:flex-start;margin-bottom:10px}
+ .tf-top strong{font-size:14px}
+ .tf-top small{max-width:26ch;font-size:11px;line-height:1.35}
+ .tf-controls{grid-template-columns:1fr;gap:8px}
+ .tf-controls label{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:8px;font-size:12px}
+ .tf-controls select{min-height:42px;font-size:14px;padding:8px 10px}
+ .tcount{font-size:12px;align-items:center;gap:8px}
+ .sheet{padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+
+
+<style id="passy-luxe-v2">
+/* PASSY Atelier — direction artistique premium, tactile et animée */
+:root{--bg:#fbf8ef!important;--surface:#fffdf7!important;--ink:#173f31!important;--muted:#77766d!important;--line:#e8dfcd!important;--a:#145b46!important;--gold:#c9a64b!important;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 10% 0%,rgba(214,190,126,.12),transparent 32%),var(--bg)!important;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55}
+.top{background:rgba(255,253,247,.9)!important;border-bottom:1px solid rgba(201,166,75,.2);box-shadow:0 8px 30px rgba(29,57,42,.07)!important}
+.top .in{min-height:78px}
+.logo{height:54px!important;max-width:150px!important;filter:drop-shadow(0 3px 4px rgba(30,65,43,.08))}
+.wrap{max-width:1440px!important}
+.hero{gap:clamp(18px,3vw,36px);padding-block:clamp(20px,4vw,54px) 30px!important}
+.banner{border-radius:26px!important;overflow:hidden;box-shadow:0 22px 55px rgba(32,54,36,.13)!important;transform:translateZ(0)}
+.mark,h1,h2,.group h2{font-family:Georgia,"Times New Roman",serif!important;color:#174c38!important;letter-spacing:-.035em}
+.group{margin-top:clamp(30px,4vw,56px)!important;gap:18px!important}
+.group h2{font-size:clamp(25px,3.2vw,36px)!important;line-height:1.12!important}
+.grid{gap:clamp(12px,1.8vw,24px)!important}
+.card{background:linear-gradient(145deg,#fffefb,#fffaf0)!important;border:1px solid rgba(201,166,75,.23)!important;border-radius:22px!important;overflow:hidden;box-shadow:0 7px 24px rgba(35,57,39,.06)!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s!important}
+.card:hover{transform:translateY(-6px)!important;box-shadow:0 20px 42px rgba(35,57,39,.14)!important;border-color:rgba(201,166,75,.55)!important}
+.card img{transition:transform .65s cubic-bezier(.2,.7,.2,1)!important}
+.card:hover img{transform:scale(1.035)}
+.card .body{padding:clamp(12px,1.4vw,19px)!important}
+.card h3{font-size:clamp(14px,1.25vw,18px)!important;line-height:1.35!important}
+.price,.card .price{color:#8a6a20!important;font-weight:800!important;letter-spacing:.01em}
+.btn,.cartbtn{border-radius:999px!important;min-height:46px!important;font-weight:700!important;transition:transform .25s,box-shadow .25s,background .25s!important}
+.btn.primary,.btn:not(.secondary),.cartbtn{box-shadow:0 8px 18px rgba(20,91,70,.17)}
+.btn:hover,.cartbtn:hover{transform:translateY(-2px)!important;box-shadow:0 12px 25px rgba(20,91,70,.22)!important}
+.filters{gap:9px!important;margin:14px 0 22px!important}
+.chip{border:1px solid #e6dece!important;background:#fffdf8!important;color:#263d31!important;border-radius:999px!important;box-shadow:0 3px 10px rgba(30,50,35,.035);transition:all .22s ease!important}
+.chip:hover{border-color:#c9a64b!important;background:#fff8e7!important;transform:translateY(-2px)!important}
+.chip.active,.chip[aria-pressed="true"]{background:#145b46!important;color:#fff!important;border-color:#145b46!important;box-shadow:0 7px 16px rgba(20,91,70,.2)!important}
+.tf{margin:16px 0 12px!important;padding:clamp(14px,2vw,22px)!important;border-radius:24px!important;border:1px solid rgba(201,166,75,.3)!important;background:linear-gradient(135deg,#fffef9,#f5f0e2)!important;box-shadow:0 12px 32px rgba(43,58,38,.07)!important}
+.tf-top{margin-bottom:16px!important}
+.tf-top strong{font-family:Georgia,serif!important;font-size:clamp(17px,2vw,22px)!important;color:#174c38!important}
+.tf-top small{font-size:12px!important;line-height:1.5}
+.tf-controls{gap:12px!important}
+.tf-controls label{display:flex!important;flex-direction:column!important;gap:7px!important;font-size:11px!important;letter-spacing:.07em;text-transform:uppercase;color:#6d766d!important}
+.tf-controls select{width:100%;min-height:46px!important;padding:0 13px!important;border:1px solid #e5dcc8!important;border-radius:14px!important;background:#fffdf8!important;color:#214634!important;box-shadow:0 3px 9px rgba(30,50,35,.03);outline:none}
+.tf-controls select:focus{border-color:#c9a64b!important;box-shadow:0 0 0 3px rgba(201,166,75,.15)!important}
+.tf-opts{gap:9px!important}
+.chip.sm{min-height:39px!important;padding:8px 12px!important;border-radius:999px!important;background:#fffdf8!important}
+.dot{width:25px!important;height:25px!important;flex:0 0 25px!important;border:2px solid white!important;box-shadow:0 0 0 1px #d9d1c1,0 3px 8px #00000012!important;transition:transform .2s,box-shadow .2s!important}
+.chip:hover .dot{transform:scale(1.1)}
+.chip.active .dot,.chip[aria-pressed="true"] .dot{box-shadow:0 0 0 2px #c9a64b,0 0 0 5px rgba(201,166,75,.17)!important}
+.dot.multi{background:conic-gradient(#b84545 0 25%,#e6c55c 0 50%,#5186c4 0 75%,#5d8d52 0)!important}
+.tcount{padding:4px 2px!important;font-size:13px!important;color:#77766d!important}
+.card.tissu{border-radius:20px!important}
+.card.tissu .meters{gap:8px!important;flex-wrap:wrap}
+.card.tissu .meters>span{font-size:13px!important}
+input,textarea,select{border-radius:14px}
+@keyframes passyRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero,.group,.tf{animation:passyRise .65s ease both}
+.group:nth-of-type(2){animation-delay:.06s}.group:nth-of-type(3){animation-delay:.12s}
+@media(max-width:700px){
+ .top .in{min-height:66px!important;padding-block:6px!important}
+ .logo{height:43px!important;max-width:120px!important}
+ .wrap,.in{padding-left:14px!important;padding-right:14px!important}
+ .hero{padding-top:15px!important;gap:15px!important}
+ .banner{border-radius:18px!important}
+ .filters{gap:7px!important;margin:8px 0 16px!important;padding:3px 1px 9px!important}
+ .chip{min-height:40px!important;padding:0 13px!important;font-size:12px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .card{border-radius:16px!important}
+ .card .body{padding:11px!important}
+ .card h3{font-size:14px!important}
+ .btn,.cartbtn{min-height:42px!important;font-size:12px!important}
+ .tf{padding:14px!important;border-radius:19px!important;margin:10px 0!important}
+ .tf-top{align-items:flex-start!important}
+ .tf-top strong{font-size:18px!important}
+ .tf-controls{grid-template-columns:1fr!important;gap:9px!important}
+ .tf-controls label{font-size:10px!important}
+ .tf-controls select{min-height:44px!important;font-size:14px!important}
+ .tf-opts{gap:8px!important}
+ .chip.sm{padding:7px 10px!important;min-height:38px!important}
+ .dot{width:23px!important;height:23px!important;flex-basis:23px!important}
+ .group{margin-top:26px!important;gap:12px!important}
+ .group h2{font-size:23px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head><body>
+<title>PASSY — Boutique de mode & broderie</title><link rel="icon" type="image/png" href="passylogo.png"><meta name="theme-color" content="#1F6B49"><meta name="description" content="PASSY, boutique de mode et broderie à la main. Tissus au mètre, tenues élégantes et soins cheveux.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Concept: une vitrine dominée par le mot PASSY, suivie d’une grille de fiches photo ; Commander ouvre WhatsApp avec le message du produit. */
@@ -412,19 +564,19 @@ var TISSUS=[
 
 /* price: null = prix sur demande. À renseigner dès que les prix sont connus. */
 var PRODUCTS=[
-  {id:'complet-blanc',cat:'hommes',name:'Complet blanc',photo:'broderiealamain/homme/hblanc.jpeg',price:35000,sizes:true,
+  {id:'complet-blanc',cat:'hommes',name:'Complet blanc',photo:IMG.hblanc,price:35000,sizes:true,
    desc:'Tunique blanche à col mandarin, boutonnée sur toute la hauteur, avec un empiècement en fines lignes sur l’épaule et une poche poitrine ornée d’un petit motif brodé. Pantalon droit assorti.',
    feats:['Ensemble 2 pièces : tunique + pantalon','Col mandarin, boutonnage sur toute la hauteur','Empiècement en fines lignes sur l’épaule','Poche poitrine avec motif brodé','Broderie faite à la main','Pantalon droit blanc assorti, à pli']},
-  {id:'complet-marine',cat:'hommes',name:'Complet bleu marine',photo:'broderiealamain/homme/hbfonce.jpeg',price:35000,sizes:true,
+  {id:'complet-marine',cat:'hommes',name:'Complet bleu marine',photo:IMG.hbfonce,price:35000,sizes:true,
    desc:'Tunique bleu marine à col rond et petite patte de boutonnage, ornée de deux rangées de broderie en zigzag blanc sur le plastron. Pantalon droit assorti.',
    feats:['Ensemble 2 pièces : tunique + pantalon','Col rond, patte de boutonnage courte','Broderie zigzag blanche sur le plastron','Broderie faite à la main','Manches longues','Pantalon droit bleu marine assorti']},
-  {id:'complet-ciel',cat:'hommes',name:'Complet bleu ciel',photo:'broderiealamain/homme/hbleu.jpg',price:35000,sizes:true,
+  {id:'complet-ciel',cat:'hommes',name:'Complet bleu ciel',photo:IMG.hbleu,price:35000,sizes:true,
    desc:'Tunique bleu ciel à col rond, avec un empiècement noir barré de bandes bordeaux et dorées sur l’épaule et la poitrine, une petite poche fendue passepoilée et un pli creux devant. Pantalon assorti.',
    feats:['Ensemble 2 pièces : tunique + pantalon','Col rond, pli creux devant','Empiècement noir barré de bordeaux et d’or','Poche fendue passepoilée','Broderie faite à la main','Pantalon bleu ciel assorti, à pli']},
-  {id:'complet-gris',cat:'hommes',name:'Complet gris-bleu',photo:'broderiealamain/homme/hgris.jpeg',price:35000,sizes:true,
+  {id:'complet-gris',cat:'hommes',name:'Complet gris-bleu',photo:IMG.hgris,price:35000,sizes:true,
    desc:'Tunique gris ardoise à col mandarin, ornée d’une bande de losanges brodés noirs sur toute la patte, du col jusqu’en bas, avec des losanges assortis aux poignets. Pantalon droit assorti.',
    feats:['Ensemble 2 pièces : tunique + pantalon','Col mandarin','Bande de losanges brodés sur toute la patte','Losanges brodés aux poignets','Broderie faite à la main','Pantalon gris assorti']},
-  {id:'complet-beige',cat:'hommes',name:'Complet beige doré',photo:'broderiealamain/homme/hmarron.jpeg',price:35000,sizes:true,
+  {id:'complet-beige',cat:'hommes',name:'Complet beige doré',photo:IMG.hmarron,price:35000,sizes:true,
    desc:'Tunique beige doré à col rond, avec deux lignes verticales de losanges brodés (noir, blanc et marron) de part et d’autre de la patte. Pantalon droit assorti.',
    feats:['Ensemble 2 pièces : tunique + pantalon','Col rond','Deux lignes de losanges brodés sur la poitrine','Broderie faite à la main','Manches longues','Pantalon droit beige assorti']},
   {id:'complet-sable',cat:'hommes',name:'Complet beige rosé',photo:'broderiealamain/homme/hmaronclair.jpeg',price:35000,sizes:true,
@@ -549,16 +701,18 @@ function tRow(key,label,opts,isColor){
 }
 function renderTissus(focus){
   var box=$('#tfilters');if(!box)return;
-  box.innerHTML=
-    tRow('pour','Collection',[{id:'hommes',label:'Hommes'},{id:'femmes',label:'Femmes'}],false)+
-    tRow('style','Style de tissu',STYLES,false)+
-    tRow('color','Couleur',COULEURS,true);
+  function options(arr,current){return arr.map(function(o){return '<option value="'+o.id+'"'+(current===o.id?' selected':'')+'>'+o.label+'</option>'}).join('')}
+  box.innerHTML='<div class="tf-top"><div><strong>Affiner votre recherche</strong><small>Quelques choix suffisent pour trouver votre tissu.</small></div><button type="button" class="link" data-treset="1">Réinitialiser</button></div>'+
+    '<div class="tf-controls">'+
+    '<label>Collection<select data-tselect="pour">'+options([{id:'all',label:'Hommes et femmes'},{id:'hommes',label:'Hommes'},{id:'femmes',label:'Femmes'}],S.t.pour)+'</select></label>'+
+    '<label>Style<select data-tselect="style">'+options([{id:'all',label:'Tous les styles'}].concat(STYLES),S.t.style)+'</select></label>'+
+    '<label>Couleur<select data-tselect="color">'+options([{id:'all',label:'Toutes les couleurs'}].concat(COULEURS),S.t.color)+'</select></label></div>';
   var items=TP.filter(function(p){return tMatch(p,S.t)});
   var active=S.t.pour!=='all'||S.t.style!=='all'||S.t.color!=='all';
-  $('#tcount').innerHTML='<span>'+items.length+' tissu'+(items.length>1?'s':'')+' · '+fmt(PRIX_METRE)+' le mètre</span>'+(active?'<button type="button" class="link" data-treset="1">Tout afficher</button>':'');
-  $('#tgrid').innerHTML=items.length?items.map(card).join(''):'<div class="empty">Aucun tissu pour cette sélection.</div>';
-  if(focus){var b=box.querySelector('[data-tf="'+focus[0]+'"][data-v="'+focus[1]+'"]');if(b)b.focus({preventScroll:true})}
+  $('#tcount').innerHTML='<span>'+items.length+' tissu'+(items.length>1?'s':'')+' disponible'+(items.length>1?'s':'')+' · '+fmt(PRIX_METRE)+' FCFA/m</span>'+(active?'<button type="button" class="link" data-treset="1">Effacer les filtres</button>':'');
+  $('#tgrid').innerHTML=items.length?items.map(card).join(''):'<div class="empty">Aucun tissu pour cette sélection. Essayez une autre couleur ou un autre style.</div>';
 }
+document.addEventListener('change',function(e){var el=e.target.closest('[data-tselect]');if(!el)return;S.t[el.dataset.tselect]=el.value;renderTissus()});
 function renderShop(){
   var opts=[{id:'all',label:'Tout'}].concat(CATS);
   $('#filters').innerHTML=opts.map(function(c){
