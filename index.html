@@ -1,4 +1,22 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Catalogue tissus : filtres compacts et adaptés au mobile */
+.tf{display:grid;gap:12px;margin:18px 0 14px;padding:16px;border:1px solid rgba(31,107,73,.16);border-radius:18px;background:rgba(245,245,220,.42)}
+.tf-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:start}
+.tf-l{font-weight:700;color:var(--ink,#26352d);padding-top:7px}
+.tf-opts{display:flex;flex-wrap:wrap;gap:7px}
+.chip.sm{font-size:.82rem;padding:7px 10px;display:inline-flex;align-items:center;gap:6px}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.dot{display:inline-block;width:12px;height:12px;border:1px solid #999;border-radius:50%;flex:0 0 12px}
+.dot.multi{background:conic-gradient(#d33 0 25%,#e4c342 0 50%,#4288c8 0 75%,#5d8d52 0)}
+.tcount{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 14px;font-size:.92rem;font-weight:650}
+.tcount .link{border:0;background:none;text-decoration:underline;cursor:pointer;color:inherit}
+.card.tissu .meters{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+.card.tissu .meters>span{font-size:.86rem}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{min-width:30px;min-height:30px}
+@media(max-width:600px){.tf-row{grid-template-columns:1fr;gap:6px}.tf{padding:12px}.chip.sm{font-size:.78rem;padding:7px 8px}.tcount{align-items:flex-start}}
+
+</style></head><body>
 <title>PASSY Boutique</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -280,34 +298,147 @@ var ICONS={
   bag:'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>'
 };
 function ic(n){return '<svg class="ic'+(n==='wa'?' fill':'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>'}
+/* Prix du mètre de tissu (FCFA) : à modifier ici, il s’applique à tous les tissus. */
+var PRIX_METRE=1500;
 var CATS=[
-  {id:'hommes',label:'Complets hommes'},
+  {id:'hommes',label:'Complets hommes',title:'Complets hommes, broderie à la main',note:'Chaque broderie est faite à la main.'},
+  {id:'enfants',label:'Complet enfant',title:'Complet enfant, broderie à la main',note:'Chaque broderie est faite à la main.'},
   {id:'femmes',label:'Robes et boubous'},
-  {id:'cheveux',label:'Soins cheveux'}
+  {id:'cheveux',label:'Soins cheveux'},
+  {id:'tissus',label:'Tissus',title:'Tissus au mètre',note:'Vendus au mètre. Filtre par style et par couleur, puis choisis le nombre de mètres.'}
 ];
+
+/* ---------- tissus : styles et couleurs des filtres ---------- */
+var STYLES=[
+  {id:'uni',label:'Uni'},
+  {id:'lin',label:'Aspect lin'},
+  {id:'satin',label:'Satiné'},
+  {id:'raye',label:'Rayé'},
+  {id:'carreaux',label:'Carreaux'},
+  {id:'pois',label:'Pois'},
+  {id:'fleuri',label:'Fleuri'},
+  {id:'imprime',label:'Imprimé'},
+  {id:'dentelle',label:'Dentelle'},
+  {id:'texture',label:'Texturé, jacquard'}
+];
+var COULEURS=[
+  {id:'blanc',label:'Blanc, crème',hex:'#F4EFE3'},
+  {id:'beige',label:'Beige, sable',hex:'#D6BF98'},
+  {id:'marron',label:'Marron, taupe',hex:'#8C6E58'},
+  {id:'gris',label:'Gris',hex:'#9EA3A6'},
+  {id:'noir',label:'Noir',hex:'#1B1B1B'},
+  {id:'bleu',label:'Bleu',hex:'#5C84C4'},
+  {id:'vert',label:'Vert',hex:'#66814F'},
+  {id:'rose',label:'Rose',hex:'#E48BA8'},
+  {id:'rouge',label:'Rouge, bordeaux',hex:'#BE3B35'},
+  {id:'orange',label:'Orange',hex:'#D9804A'},
+  {id:'jaune',label:'Jaune, ocre',hex:'#D2A02C'},
+  {id:'multi',label:'Multicolore',hex:''}
+];
+function styleLabel(id){var s=STYLES.filter(function(x){return x.id===id})[0];return s?s.label:''}
+function colorLabel(id){var s=COULEURS.filter(function(x){return x.id===id})[0];return s?s.label:''}
+function colorsTxt(a){return a.map(colorLabel).join(', ')}
+
+/* Tissus : [réf, rayon, fichier, nom, style, couleurs (la 1re est la dominante), description] */
+var TISSUS=[
+ ['H01','hommes','IMG_20261216_160810.jpg','Beige crème uni','uni',['beige'],'Tissu uni beige crème, surface lisse et régulière.'],
+ ['H02','hommes','IMG_20261216_160836.jpg','Ivoire uni','uni',['blanc'],'Tissu uni ivoire clair, aspect lisse et fin.'],
+ ['H03','hommes','IMG_20261216_160905.jpg','Beige rosé uni','uni',['beige'],'Tissu uni beige rosé au fini doux, légèrement lustré.'],
+ ['H04','hommes','IMG_20261216_160942.jpg','Gris clair aspect lin','lin',['gris'],'Tissu gris clair au tissage apparent, aspect lin.'],
+ ['H05','hommes','IMG_20261216_160956.jpg','Rayé noir sur fond crème','raye',['blanc','noir'],'Fines rayures noires régulières sur fond blanc cassé.'],
+ ['H06','hommes','IMG_20261216_161029.jpg','Gris taupe aspect lin','lin',['gris','beige'],'Tissu gris taupe clair, tissage apparent façon lin.'],
+ ['H07','hommes','IMG_20261216_161053.jpg','Crème uni','uni',['blanc'],'Tissu uni crème, surface lisse.'],
+ ['H08','hommes','IMG_20261216_161130.jpg','Bleu lavande uni','uni',['bleu'],'Tissu uni bleu lavande, teinte douce et lumineuse.'],
+ ['H09','hommes','IMG_20261216_161203.jpg','Beige sable uni','uni',['beige'],'Tissu uni beige sable, surface lisse.'],
+ ['H10','hommes','IMG_20261216_161244.jpg','Vert d’eau uni','uni',['vert','gris'],'Tissu uni vert d’eau très pâle, léger reflet satiné.'],
+ ['H11','hommes','IMG_20261216_161307.jpg','Taupe uni','uni',['marron'],'Tissu uni taupe, tissage serré et teinte chaude.'],
+ ['H12','hommes','IMG_20261216_161324.jpg','Petits carreaux noir et blanc','carreaux',['noir','blanc','gris'],'Fins carreaux noirs, gris et blancs.'],
+ ['H13','hommes','IMG_20261216_161343.jpg','Bleu ciel pâle uni','uni',['bleu'],'Tissu uni bleu ciel pâle, surface lisse.'],
+ ['H14','hommes','IMG_20261216_161402.jpg','Bleu glacier uni','uni',['bleu','gris'],'Tissu uni bleu clair grisé, aspect mat et doux.'],
+ ['H15','hommes','IMG_20261216_161422.jpg','Gris grège uni','uni',['gris','beige'],'Tissu uni gris beige (grège), surface lisse.'],
+ ['H16','hommes','IMG_20261216_161446.jpg','Gris bleuté uni','uni',['gris','bleu'],'Tissu uni gris bleuté clair, surface lisse.'],
+ ['H17','hommes','IMG_20261216_161506.jpg','Beige doré uni','uni',['beige'],'Tissu uni beige doré au tombé souple.'],
+ ['H18','hommes','IMG_20261216_161526.jpg','Bleu jean uni','uni',['bleu'],'Tissu bleu jean clair, aspect chambray finement chiné.'],
+ ['H19','hommes','IMG_20261216_161555.jpg','Bleu denim uni','uni',['bleu'],'Tissu uni bleu denim, teinte soutenue.'],
+ ['H20','hommes','IMG_20261216_161614.jpg','Taupe foncé uni','uni',['marron','gris'],'Tissu uni taupe foncé tirant sur le gris.'],
+ ['H21','hommes','IMG_20261216_161631.jpg','Bleu ciel uni','uni',['bleu'],'Tissu uni bleu ciel lumineux.'],
+ ['H22','hommes','IMG_20261216_161656.jpg','Lin flammé taupe','lin',['beige','marron'],'Tissu taupe beige au tissage flammé, aspect lin.'],
+ ['H23','hommes','IMG_20261216_161707.jpg','Gris perle uni','uni',['gris'],'Tissu uni gris perle, surface lisse.'],
+
+ ['F01','femmes','IMG_20261216_161809.jpg','Imprimé oriental fuchsia','imprime',['rose','multi'],'Imprimé oriental sur fond fuchsia : dragons, médaillons et pivoines turquoise et dorées.'],
+ ['F02','femmes','IMG_20261216_161831.jpg','Satin noir reflets argentés','satin',['noir','gris'],'Tissu satiné noir aux reflets brillants gris argenté.'],
+ ['F03','femmes','IMG_20261216_161855.jpg','Lin moutarde','lin',['jaune'],'Tissu moutarde au tissage flammé, aspect lin.'],
+ ['F04','femmes','IMG_20261216_161953.jpg','Noir gaufré','texture',['noir'],'Tissu noir gaufré, surface froissée en relief.'],
+ ['F05','femmes','IMG_20261216_162030.jpg','Noir à petits motifs','texture',['noir'],'Tissu noir orné de petits motifs tissés discrets.'],
+ ['F06','femmes','IMG_20261216_162043.jpg','Imprimé aquarelle vert anis','imprime',['multi','blanc','vert'],'Imprimé aquarelle sur fond blanc : touches vert anis, bleu et bordeaux.'],
+ ['F07','femmes','IMG_20261216_162108.jpg','Crème uni','uni',['beige','blanc'],'Tissu uni crème, surface lisse.'],
+ ['F08','femmes','IMG_20261216_162130.jpg','Rose poudré rayé tissé','texture',['rose'],'Tissu rose poudré à rayures tissées ton sur ton.'],
+ ['F09','femmes','IMG_20261216_162140.jpg','Dentelle rose sur noir','dentelle',['rose','noir'],'Dentelle aux motifs rose poudré sur fond noir.'],
+ ['F10','femmes','IMG_20261216_162207.jpg','Anneaux bleu clair sur noir','imprime',['noir','bleu'],'Grands anneaux bleu clair sur fond noir.'],
+ ['F11','femmes','IMG_20261216_162237.jpg','Rose saumon uni','uni',['rose'],'Tissu uni rose saumon, léger tissage apparent.'],
+ ['F12','femmes','IMG_20261216_162257.jpg','Fleuri noir, fleurs bleues et blanches','fleuri',['noir','bleu','blanc'],'Petites fleurs blanches et bleues sur fond noir.'],
+ ['F13','femmes','IMG_20261216_162315.jpg','Gris perle uni','uni',['gris'],'Tissu uni gris perle, surface lisse.'],
+ ['F14','femmes','IMG_20261216_162341.jpg','Bleu acier uni','uni',['bleu','gris'],'Tissu uni bleu acier, léger reflet satiné.'],
+ ['F15','femmes','IMG_20261216_162358.jpg','Gris clair aspect lin','lin',['gris'],'Tissu gris clair au tissage apparent, aspect lin.'],
+ ['F16','femmes','IMG_20261216_162505.jpg','Gris clair uni','uni',['gris','blanc'],'Tissu uni gris très clair, surface lisse.'],
+ ['F17','femmes','IMG_20261216_162523.jpg','Rose bonbon uni','uni',['rose'],'Tissu uni rose vif au tissage fin.'],
+ ['F18','femmes','IMG_20261216_162620.jpg','Baroque vert olive, fil doré','imprime',['vert','jaune'],'Motifs baroques sur fond vert olive, rehaussés de fils dorés.'],
+ ['F19','femmes','IMG_20261216_162635.jpg','Pois blancs sur vert olive','pois',['vert','blanc'],'Petits pois blancs réguliers sur fond vert olive.'],
+ ['F20','femmes','IMG_20261216_162652.jpg','Tartan noir, gris et blanc','carreaux',['noir','gris','blanc'],'Grands carreaux écossais noirs, gris et blancs.'],
+ ['F21','femmes','IMG_20261216_162716.jpg','Vieux rose froissé','uni',['rose'],'Tissu uni vieux rose, aspect froissé et léger.'],
+ ['F22','femmes','IMG_20261216_162735.jpg','Rayé noir et blanc cassé','raye',['noir','blanc'],'Rayures verticales noires et blanc cassé.'],
+ ['F23','femmes','IMG_20261216_162756.jpg','Iris blancs sur fond noir','fleuri',['noir','blanc'],'Grandes fleurs d’iris blanches sur fond noir.'],
+ ['F24','femmes','IMG_20261216_162813.jpg','Rayé bleu ciel et orange','raye',['bleu','orange'],'Rayures horizontales bleu ciel et orange terracotta.'],
+ ['F25','femmes','IMG_20261216_162832.jpg','Gros pois blancs sur rose brique','pois',['rose','blanc'],'Gros pois blancs sur fond rose brique.'],
+ ['F26','femmes','IMG_20261216_162950.jpg','Noir uni','uni',['noir'],'Tissu uni noir profond.'],
+ ['F27','femmes','IMG_20261216_163033.jpg','Satin fuchsia','satin',['rose','rouge'],'Tissu satiné fuchsia aux reflets brillants.'],
+ ['F28','femmes','IMG_20261216_163042.jpg','Baroque vert olive clair','imprime',['vert','beige'],'Motifs baroques tons rosés sur fond vert olive clair.'],
+ ['F29','femmes','IMG_20261216_163055.jpg','Dentelle vert sauge','dentelle',['vert'],'Dentelle fine vert sauge aux motifs floraux.'],
+ ['F30','femmes','IMG_20261216_163121.jpg','Zigzag vert olive et blanc','imprime',['vert','blanc'],'Bandes en zigzag vert olive sur fond blanc.'],
+ ['F31','femmes','IMG_20261216_163134.jpg','Imprimé aquarelle vert anis','imprime',['multi','blanc','vert'],'Imprimé aquarelle sur fond blanc : touches vert anis, bleu et bordeaux.'],
+ ['F32','femmes','IMG_20261216_163200.jpg','Blanc cassé uni','uni',['blanc'],'Tissu uni blanc cassé, tombé souple.'],
+ ['F33','femmes','IMG_20261216_163205.jpg','Imprimé noir et blanc','imprime',['noir','blanc'],'Motif abstrait blanc sur fond noir, effet dentelle.'],
+ ['F34','femmes','IMG_20261216_163215.jpg','Lin vert sauge','lin',['vert'],'Tissu vert sauge au tissage apparent, aspect lin.'],
+ ['F35','femmes','IMG_20261216_163243.jpg','Rouge corail uni','uni',['rouge'],'Tissu uni rouge corail, teinte vive.'],
+ ['F36','femmes','IMG_20261216_163257.jpg','Jacquard géométrique gris','texture',['gris'],'Tissu gris jacquard à motif géométrique en relief.'],
+ ['F37','femmes','IMG_20261216_163311.jpg','Fleuri noir et blanc','fleuri',['noir','blanc'],'Grandes fleurs blanches sur fond noir.'],
+ ['F38','femmes','IMG_20261216_163323.jpg','Micro-carreaux gris','carreaux',['gris','noir'],'Très fin quadrillage gris et noir, tissage serré.'],
+ ['F39','femmes','IMG_20261216_163334.jpg','Taupe clair rayé tissé','texture',['gris','beige'],'Tissu taupe clair à rayures tissées ton sur ton.'],
+ ['F40','femmes','IMG_20261216_163340.jpg','Ocre doré froissé','uni',['jaune'],'Tissu uni ocre doré à l’aspect froissé.'],
+ ['F41','femmes','IMG_20261216_163357.jpg','Lin ocre doré','lin',['jaune'],'Tissu ocre doré au tissage apparent, aspect lin.'],
+ ['F42','femmes','IMG_20261216_163411.jpg','Grandes fleurs blanches sur bleu marine','fleuri',['bleu','blanc','rose'],'Grandes fleurs blanches à cœur rose sur fond bleu marine.'],
+ ['F43','femmes','IMG_20261216_163425.jpg','Rayé gris anthracite et blanc','raye',['gris','blanc'],'Rayures gris anthracite et blanc, régulières.']
+];
+
 /* price: null = prix sur demande. À renseigner dès que les prix sont connus. */
 var PRODUCTS=[
-  {id:'complet-blanc',cat:'hommes',name:'Complet blanc',photo:IMG.hblanc,price:28000,sizes:true,
-   desc:'Tunique blanche à col mandarin, fines rayures et plastron plissé sur la poitrine, pantalon assorti.',
-   feats:['Ensemble 2 pièces : tunique + pantalon','Col mandarin','Fines rayures et plastron plissé','Manches longues','Pantalon droit blanc assorti']},
-  {id:'complet-marine',cat:'hommes',name:'Complet bleu marine',photo:IMG.hbfonce,price:30000,sizes:true,
-   desc:'Tunique bleu marine à col rond et patte de boutonnage, poche poitrine, pantalon droit assorti.',
-   feats:['Ensemble 2 pièces : tunique + pantalon','Col rond avec patte de boutonnage','Poche poitrine','Manches longues','Pantalon droit bleu marine assorti']},
-  {id:'complet-ciel',cat:'hommes',name:'Complet bleu ciel',photo:IMG.hbleu,price:32000,sizes:true,
-   desc:'Tunique bleu ciel avec empiècement marine barré d’or et de bordeaux, poche passepoilée, pantalon assorti.',
-   feats:['Ensemble 2 pièces : tunique + pantalon','Empiècement marine barré d’or et de bordeaux','Poche passepoilée','Manches longues','Pantalon bleu ciel assorti']},
-  {id:'complet-gris',cat:'hommes',name:'Complet gris-bleu',photo:IMG.hgris,price:27000,sizes:true,
-   desc:'Tunique gris-bleu à col mandarin, boutons noirs sur toute la patte, poche poitrine bordée, pantalon assorti.',
-   feats:['Ensemble 2 pièces : tunique + pantalon','Col mandarin','Boutons noirs sur toute la patte','Poche poitrine bordée','Pantalon gris assorti']},
-  {id:'complet-beige',cat:'hommes',name:'Complet beige',photo:IMG.hmarron,price:26000,sizes:true,
-   desc:'Tunique beige sable à col rond et patte à trois boutons, pantalon assorti.',
-   feats:['Ensemble 2 pièces : tunique + pantalon','Col rond','Patte à trois boutons','Manches longues','Pantalon beige assorti']},
+  {id:'complet-blanc',cat:'hommes',name:'Complet blanc',photo:'broderiealamain/homme/hblanc.jpeg',price:35000,sizes:true,
+   desc:'Tunique blanche à col mandarin, boutonnée sur toute la hauteur, avec un empiècement en fines lignes sur l’épaule et une poche poitrine ornée d’un petit motif brodé. Pantalon droit assorti.',
+   feats:['Ensemble 2 pièces : tunique + pantalon','Col mandarin, boutonnage sur toute la hauteur','Empiècement en fines lignes sur l’épaule','Poche poitrine avec motif brodé','Broderie faite à la main','Pantalon droit blanc assorti, à pli']},
+  {id:'complet-marine',cat:'hommes',name:'Complet bleu marine',photo:'broderiealamain/homme/hbfonce.jpeg',price:35000,sizes:true,
+   desc:'Tunique bleu marine à col rond et petite patte de boutonnage, ornée de deux rangées de broderie en zigzag blanc sur le plastron. Pantalon droit assorti.',
+   feats:['Ensemble 2 pièces : tunique + pantalon','Col rond, patte de boutonnage courte','Broderie zigzag blanche sur le plastron','Broderie faite à la main','Manches longues','Pantalon droit bleu marine assorti']},
+  {id:'complet-ciel',cat:'hommes',name:'Complet bleu ciel',photo:'broderiealamain/homme/hbleu.jpg',price:35000,sizes:true,
+   desc:'Tunique bleu ciel à col rond, avec un empiècement noir barré de bandes bordeaux et dorées sur l’épaule et la poitrine, une petite poche fendue passepoilée et un pli creux devant. Pantalon assorti.',
+   feats:['Ensemble 2 pièces : tunique + pantalon','Col rond, pli creux devant','Empiècement noir barré de bordeaux et d’or','Poche fendue passepoilée','Broderie faite à la main','Pantalon bleu ciel assorti, à pli']},
+  {id:'complet-gris',cat:'hommes',name:'Complet gris-bleu',photo:'broderiealamain/homme/hgris.jpeg',price:35000,sizes:true,
+   desc:'Tunique gris ardoise à col mandarin, ornée d’une bande de losanges brodés noirs sur toute la patte, du col jusqu’en bas, avec des losanges assortis aux poignets. Pantalon droit assorti.',
+   feats:['Ensemble 2 pièces : tunique + pantalon','Col mandarin','Bande de losanges brodés sur toute la patte','Losanges brodés aux poignets','Broderie faite à la main','Pantalon gris assorti']},
+  {id:'complet-beige',cat:'hommes',name:'Complet beige doré',photo:'broderiealamain/homme/hmarron.jpeg',price:35000,sizes:true,
+   desc:'Tunique beige doré à col rond, avec deux lignes verticales de losanges brodés (noir, blanc et marron) de part et d’autre de la patte. Pantalon droit assorti.',
+   feats:['Ensemble 2 pièces : tunique + pantalon','Col rond','Deux lignes de losanges brodés sur la poitrine','Broderie faite à la main','Manches longues','Pantalon droit beige assorti']},
+  {id:'complet-sable',cat:'hommes',name:'Complet beige rosé',photo:'broderiealamain/homme/hmaronclair.jpeg',price:35000,sizes:true,
+   desc:'Tunique beige rosé à fines rayures ton sur ton, col rond bordé d’un liseré marron, patte centrale et poche poitrine ornées de petits losanges brodés marron et bordeaux. Pantalon assorti.',
+   feats:['Ensemble 2 pièces : tunique + pantalon','Fines rayures ton sur ton','Col rond avec liseré marron','Patte et poche poitrine brodées de losanges','Broderie faite à la main','Pantalon droit assorti']},
+  {id:'enfant-beige',cat:'enfants',name:'Complet enfant beige',photo:'broderiealamain/homme/henfantmaron.jpeg',price:25000,sizes:true,sizeLabel:'Âge ou taille de l’enfant',
+   desc:'Ensemble enfant : tunique beige rosé à fines rayures et col mandarin, patte à boutons, petits losanges marron brodés en diagonale de l’épaule au plastron, poche poitrine brodée. Pantalon assorti.',
+   feats:['Ensemble 2 pièces : tunique + pantalon','Col mandarin, patte à boutons','Losanges marron brodés en diagonale','Poche poitrine brodée','Broderie faite à la main','Pantalon droit assorti']},
   {id:'boubou-ciel',cat:'femmes',name:'Boubou bleu ciel brodé',photo:IMG.fbleu,price:22000,sizes:true,
-   desc:'Boubou en tissu damassé satiné, fleurs roses brodées sur le devant, l’encolure et les manches.',
-   feats:['Tissu damassé satiné','Fleurs roses brodées : devant, encolure et manches','Coupe longue et droite','Manches longues']},
+   desc:'Boubou en tissu damassé satiné bleu ciel, fleurs roses brodées sur le devant, l’encolure, les manches et le bas.',
+   feats:['Tissu damassé satiné bleu ciel','Fleurs roses brodées : devant, encolure, manches et bas','Coupe longue et droite','Manches longues']},
   {id:'robe-rose',cat:'femmes',name:'Robe rose brodée',photo:IMG.frose,price:20000,sizes:true,
-   desc:'Robe longue évasée en satin jacquard, manches 3/4, taille froncée, fleurs bleues et roses brodées.',
-   feats:['Satin jacquard rose','Manches 3/4','Taille froncée, coupe évasée','Fleurs bleues et roses brodées','Zip dans le dos']},
+   desc:'Robe longue évasée en satin jacquard rose, manches 3/4, taille froncée, fleurs bleues et roses brodées sur le buste, les manches et le bas de la jupe.',
+   feats:['Satin jacquard rose','Manches 3/4','Taille froncée, coupe évasée','Fleurs bleues et roses brodées : buste, manches et bas de jupe']},
   {id:'creme-moyen',cat:'cheveux',name:'Crème cheveux PASSY, pot moyen',photo:IMG.crchevmoy,price:4500,sizes:false,
    desc:'Crème verte onctueuse pour les cheveux, en pot moyen transparent.',
    feats:['Crème verte onctueuse','Pour les cheveux','Pot moyen transparent']},
@@ -317,35 +448,54 @@ var PRODUCTS=[
   {id:'creme-petit',cat:'cheveux',name:'Crème cheveux PASSY, petit pot',photo:IMG.crchevpetit,price:2500,sizes:false,
    desc:'Crème verte pour les cheveux, en petit pot : pratique à tester ou à emporter.',
    feats:['Crème verte onctueuse','Pour les cheveux','Petit pot, format pratique']}
-];
+].concat(TISSUS.map(function(t){
+  return {id:'tissu-'+t[0].toLowerCase(),cat:'tissus',ref:t[0],pour:t[1],name:t[3],
+    photo:'tissus/'+(t[1]==='hommes'?'homme':'femme')+'/'+t[2],
+    price:PRIX_METRE,unit:'m',style:t[4],colors:t[5],sizes:false,desc:t[6],
+    feats:['Vendu au mètre','Style : '+styleLabel(t[4]),'Couleur : '+colorsTxt(t[5]),'Collection '+t[1],'Réf. '+t[0]]};
+}));
 
 var store={
   get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
-var S={cat:'all',cart:[],detailId:null};
+var S={cat:'all',cart:[],detailId:null,m:{},t:{pour:'all',style:'all',color:'all'}};
 var saved=store.get('passy-cart');
 if(Array.isArray(saved)){S.cart=saved.filter(function(l){return l&&typeof l.id==='string'&&l.qty>0&&prod(l.id)})}
 
 function prod(id){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].id===id)return PRODUCTS[i]}return null}
-function catLabel(id){var c=CATS.filter(function(x){return x.id===id})[0];return c?c.label:''}
-function priceTxt(p){return p.price===null?'Prix sur demande':fmt(p.price)}
+function catOf(id){return CATS.filter(function(x){return x.id===id})[0]}
+function catLabel(id){var c=catOf(id);return c?(c.title||c.label):''}
+function priceTxt(p){return p.price===null?'Prix sur demande':fmt(p.price)+(p.unit==='m'?' / m':'')}
+function meters(id){return S.m[id]||1}
 var toastT;
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},2400)}
 
 /* ---------- messages WhatsApp ---------- */
 var LINE='━━━━━━━━━━━━━━━━';
 function productMsg(p){
-  var L=['✨ *PASSY BOUTIQUE* ✨',LINE,'','Bonjour 👋','Cet article m’a séduit(e), je souhaite le commander :','','🛍️ *'+p.name+'*','📂 '+catLabel(p.cat),'💰 Prix : '+(p.price===null?'à confirmer':fmt(p.price))];
-  if(p.sizes)L.push('📏 Taille souhaitée : ');
-  L.push('🔢 Quantité : 1','',LINE,'Pouvez-vous me confirmer la disponibilité, le délai et la livraison ? 🙏','Merci beaucoup, belle journée 🌹');
+  var u=p.unit==='m',n=u?meters(p.id):1;
+  var L=['✨ *PASSY BOUTIQUE* ✨',LINE,'','Bonjour 👋',(u?'Ce tissu m’a séduit(e), je souhaite le commander :':'Cet article m’a séduit(e), je souhaite le commander :'),'','🛍️ *'+p.name+'*'+(p.ref?' (Réf. '+p.ref+')':''),'📂 '+catLabel(p.cat)];
+  if(u){
+    L.push('🎨 Style : '+styleLabel(p.style)+' · Couleur : '+colorsTxt(p.colors),'📏 Métrage : '+n+' m × '+fmt(p.price),'💰 *Total : '+fmt(p.price*n)+'*');
+  }else{
+    L.push('💰 Prix : '+(p.price===null?'à confirmer':fmt(p.price)));
+    if(p.sizes)L.push('📏 '+(p.sizeLabel||'Taille souhaitée')+' : ');
+    L.push('🔢 Quantité : 1');
+  }
+  L.push('',LINE,'Pouvez-vous me confirmer la disponibilité, le délai et la livraison ? 🙏','Merci beaucoup, belle journée 🌹');
   return L.join('\n');
 }
 function cartMsg(){
   var L=['✨ *PASSY BOUTIQUE* ✨',LINE,'','Bonjour 👋','Je souhaite passer commande :',''],total=0,unpriced=0;
   S.cart.forEach(function(l){
     var p=prod(l.id);if(!p)return;
-    L.push('🛍️ *'+l.qty+' × '+p.name+'*'+(p.price!==null?' : '+fmt(p.price*l.qty):''));
+    if(p.unit==='m'){
+      L.push('🧵 *'+l.qty+' m × '+p.name+' (Réf. '+p.ref+')*'+(p.price!==null?' : '+fmt(p.price*l.qty):''));
+      L.push('   ↳ '+styleLabel(p.style)+' · '+colorsTxt(p.colors));
+    }else{
+      L.push('🛍️ *'+l.qty+' × '+p.name+'*'+(p.price!==null?' : '+fmt(p.price*l.qty):''));
+    }
     if(p.price===null)unpriced++;else total+=p.price*l.qty;
   });
   L.push('',LINE);
@@ -371,12 +521,43 @@ function openWA(msg){
 
 /* ---------- vitrine ---------- */
 function mediaOf(p){return '<img class="media" src="'+p.photo+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'}
+function stepper(p,kind){
+  var k=kind==='detail'?'data-m':'data-m';
+  return '<div class="qty"><button type="button" '+k+'="dec" data-k="'+p.id+'" aria-label="Un mètre de moins">−</button>'+
+    '<output data-mo="'+p.id+'" aria-live="polite">'+meters(p.id)+'</output>'+
+    '<button type="button" '+k+'="inc" data-k="'+p.id+'" aria-label="Un mètre de plus">+</button></div>';
+}
 function card(p){
-  return '<article class="card" id="p-'+p.id+'">'+
+  var t=p.unit==='m';
+  return '<article class="card'+(t?' tissu':'')+'" id="p-'+p.id+'">'+
     '<button type="button" class="mediabtn" data-detail="'+p.id+'" aria-label="Voir le détail : '+esc(p.name)+'">'+mediaOf(p)+
-      '<span class="ov"><span class="ov-n">'+esc(p.name)+'</span><span class="ov-p">'+priceTxt(p)+'</span></span></button>'+
+      '<span class="ov"><span class="ov-n">'+esc(p.name)+'</span>'+(t?'<span class="ov-r">Réf. '+p.ref+'</span>':'')+'<span class="ov-p">'+priceTxt(p)+'</span></span></button>'+
+    (t?'<div class="meters"><span>Mètres</span>'+stepper(p)+'</div>':'')+
     '<div class="acts"><button type="button" class="btn wa" data-order="'+p.id+'" aria-label="Commander '+esc(p.name)+' sur WhatsApp" title="Commander sur WhatsApp">'+ic('wa')+'</button>'+
     '<button type="button" class="btn" data-detail="'+p.id+'" aria-label="Voir le détail : '+esc(p.name)+'" title="Voir le détail">'+ic('eye')+'</button></div></article>';
+}
+var TP=PRODUCTS.filter(function(p){return p.cat==='tissus'});
+function tMatch(p,f){return (f.pour==='all'||p.pour===f.pour)&&(f.style==='all'||p.style===f.style)&&(f.color==='all'||p.colors.indexOf(f.color)>-1)}
+function tCount(key,val){var f={pour:S.t.pour,style:S.t.style,color:S.t.color};f[key]=val;return TP.filter(function(p){return tMatch(p,f)}).length}
+function tRow(key,label,opts,isColor){
+  return '<div class="tf-row"><span class="tf-l" id="tl-'+key+'">'+label+'</span><div class="tf-opts" role="group" aria-labelledby="tl-'+key+'">'+
+    [{id:'all',label:'Tous'}].concat(opts).map(function(o){
+      var n=tCount(key,o.id),on=S.t[key]===o.id;
+      var dot=isColor&&o.id!=='all'?'<i class="dot'+(o.id==='multi'?' multi':'')+'"'+(o.hex?' style="background:'+o.hex+'"':'')+'></i>':'';
+      return '<button type="button" class="chip sm" data-tf="'+key+'" data-v="'+o.id+'" aria-pressed="'+on+'"'+(n===0&&!on?' disabled':'')+'>'+dot+o.label+' <span>'+n+'</span></button>';
+    }).join('')+'</div></div>';
+}
+function renderTissus(focus){
+  var box=$('#tfilters');if(!box)return;
+  box.innerHTML=
+    tRow('pour','Collection',[{id:'hommes',label:'Hommes'},{id:'femmes',label:'Femmes'}],false)+
+    tRow('style','Style de tissu',STYLES,false)+
+    tRow('color','Couleur',COULEURS,true);
+  var items=TP.filter(function(p){return tMatch(p,S.t)});
+  var active=S.t.pour!=='all'||S.t.style!=='all'||S.t.color!=='all';
+  $('#tcount').innerHTML='<span>'+items.length+' tissu'+(items.length>1?'s':'')+' · '+fmt(PRIX_METRE)+' le mètre</span>'+(active?'<button type="button" class="link" data-treset="1">Tout afficher</button>':'');
+  $('#tgrid').innerHTML=items.length?items.map(card).join(''):'<div class="empty">Aucun tissu pour cette sélection.</div>';
+  if(focus){var b=box.querySelector('[data-tf="'+focus[0]+'"][data-v="'+focus[1]+'"]');if(b)b.focus({preventScroll:true})}
 }
 function renderShop(){
   var opts=[{id:'all',label:'Tout'}].concat(CATS);
@@ -386,18 +567,23 @@ function renderShop(){
   }).join('');
   $('#catalogue').innerHTML=CATS.filter(function(c){return S.cat==='all'||S.cat===c.id}).map(function(c){
     var items=PRODUCTS.filter(function(p){return p.cat===c.id});
-    return '<section class="group" aria-labelledby="g-'+c.id+'"><h2 id="g-'+c.id+'">'+c.label+'</h2><div class="grid">'+items.map(card).join('')+'</div></section>';
+    var head='<h2 id="g-'+c.id+'">'+(c.title||c.label)+'</h2>'+(c.note?'<p class="muted gnote">'+c.note+'</p>':'');
+    if(c.id==='tissus')return '<section class="group" aria-labelledby="g-'+c.id+'">'+head+'<div class="tf" id="tfilters"></div><div class="tcount" id="tcount"></div><div class="grid" id="tgrid"></div></section>';
+    return '<section class="group" aria-labelledby="g-'+c.id+'">'+head+'<div class="grid">'+items.map(card).join('')+'</div></section>';
   }).join('');
+  renderTissus();
 }
 function renderDetail(){
   var p=prod(S.detailId);if(!p)return;
+  var t=p.unit==='m';
   $('#detailBody').innerHTML=
     '<div class="d-media">'+mediaOf(p)+'</div>'+
-    '<div class="d-info"><p class="d-cat">'+esc(catLabel(p.cat))+'</p><h2 id="detailTitle">'+esc(p.name)+'</h2>'+
+    '<div class="d-info"><p class="d-cat">'+esc(catLabel(p.cat))+(t?' · '+(p.pour==='hommes'?'Hommes':'Femmes'):'')+'</p><h2 id="detailTitle">'+esc(p.name)+'</h2>'+
     '<div class="price-row"><span class="price'+(p.price===null?' none':'')+'">'+priceTxt(p)+'</span></div>'+
     '<p class="d-desc">'+esc(p.desc)+'</p>'+
     '<ul class="feats">'+p.feats.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>'+
-    '<p class="d-note">Prix, disponibilité et délai de livraison confirmés avec toi sur WhatsApp.'+(p.sizes?' Tu précises ta taille dans le message.':'')+'</p>'+
+    (t?'<div class="d-meters"><span>Nombre de mètres</span>'+stepper(p,'detail')+'<strong id="dtotal">'+fmt(p.price*meters(p.id))+'</strong></div>':'')+
+    '<p class="d-note">'+(t?'Prix au mètre. Disponibilité du métrage et livraison confirmées avec toi sur WhatsApp.':'Prix, disponibilité et délai de livraison confirmés avec toi sur WhatsApp.'+(p.sizes?' Tu précises ta taille dans le message.':''))+'</p>'+
     '<div class="d-actions">'+
       '<button type="button" class="btn wa" data-order="'+p.id+'">'+ic('wa')+'Commander sur WhatsApp</button>'+
       '<button type="button" class="btn" data-add="'+p.id+'">'+ic('bag')+'Ajouter au panier</button>'+
@@ -406,6 +592,12 @@ function renderDetail(){
 var detailFocus=null;
 function openDetail(id){S.detailId=id;detailFocus=document.activeElement;renderDetail();$('#detail').hidden=false;$('#closeDetail').focus()}
 function closeDetail(){S.detailId=null;$('#detail').hidden=true;if(detailFocus&&detailFocus.focus)detailFocus.focus()}
+function setMeters(id,v){
+  var p=prod(id);if(!p)return;
+  v=Math.max(1,Math.min(50,v));S.m[id]=v;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mo="'+id+'"]'),function(o){o.textContent=v});
+  var dt=$('#dtotal');if(dt&&S.detailId===id)dt.textContent=fmt(p.price*v);
+}
 
 /* ---------- panier ---------- */
 function saveCart(){store.set('passy-cart',S.cart)}
@@ -417,26 +609,28 @@ function updateMsg(){
   $('#copy').disabled=empty;
 }
 function renderCart(){
-  var n=S.cart.reduce(function(a,l){return a+l.qty},0),total=0,unpriced=0;
+  var n=S.cart.length,total=0,unpriced=0;
   $('#cartCount').textContent=n;$('#cartCount').hidden=!n;
   if(!S.cart.length){
     $('#lines').innerHTML='<div class="empty">Ton panier est vide. Ajoute un article depuis sa fiche détail.</div>';
     $('#sum').innerHTML='';
   }else{
     $('#lines').innerHTML=S.cart.map(function(l){
-      var p=prod(l.id);
+      var p=prod(l.id),u=p.unit==='m';
       if(p.price===null)unpriced++;else total+=p.price*l.qty;
-      return '<div class="line"><div><strong>'+esc(p.name)+'</strong><div class="sub">'+priceTxt(p)+'</div></div>'+
-        '<div class="qty"><button type="button" data-q="dec" data-k="'+p.id+'" aria-label="Retirer un">−</button><output>'+l.qty+'</output><button type="button" data-q="inc" data-k="'+p.id+'" aria-label="Ajouter un">+</button></div></div>';
+      return '<div class="line"><div><strong>'+esc(p.name)+(u?' <span class="muted">('+p.ref+')</span>':'')+'</strong><div class="sub">'+priceTxt(p)+(u?' · '+esc(colorsTxt(p.colors)):'')+'</div></div>'+
+        '<div class="qty"><button type="button" data-q="dec" data-k="'+p.id+'" aria-label="'+(u?'Retirer un mètre':'Retirer un')+'">−</button><output>'+l.qty+(u?' m':'')+'</output><button type="button" data-q="inc" data-k="'+p.id+'" aria-label="'+(u?'Ajouter un mètre':'Ajouter un')+'">+</button></div></div>';
     }).join('');
     $('#sum').innerHTML='<span>Total</span><span>'+(total>0?fmt(total):'À confirmer')+(total>0&&unpriced?' + à confirmer':'')+'</span>';
   }
   updateMsg();
 }
 function addToCart(id){
+  var p=prod(id);if(!p)return;
+  var u=p.unit==='m',n=u?meters(id):1;
   var l=S.cart.find(function(x){return x.id===id});
-  if(l){l.qty++}else{S.cart.push({id:id,qty:1})}
-  saveCart();renderCart();toast('Ajouté au panier');
+  if(l){l.qty+=n}else{S.cart.push({id:id,qty:n})}
+  saveCart();renderCart();toast(u?'Ajouté au panier · '+n+' m':'Ajouté au panier');
 }
 /* Commander : ouvre WhatsApp avec le message du produit choisi, prêt à envoyer. */
 function orderNow(id){var p=prod(id);if(!p)return;openWA(productMsg(p));toast('Ouverture de WhatsApp…')}
@@ -446,12 +640,15 @@ function closeCart(){$('#scrim').hidden=true;$('#cart').hidden=true;if(lastFocus
 
 /* ---------- événements ---------- */
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-order],[data-detail],[data-add],[data-cat],[data-q]');
+  var t=e.target.closest('[data-order],[data-detail],[data-add],[data-cat],[data-q],[data-tf],[data-m],[data-treset]');
   if(!t)return;var d=t.dataset;
   if(d.order){orderNow(d.order)}
   else if(d.detail){openDetail(d.detail)}
   else if(d.add){addToCart(d.add)}
   else if(d.cat){S.cat=d.cat;renderShop()}
+  else if(d.tf){S.t[d.tf]=(S.t[d.tf]===d.v&&d.v!=='all')?'all':d.v;renderTissus([d.tf,S.t[d.tf]])}
+  else if(d.treset){S.t={pour:'all',style:'all',color:'all'};renderTissus()}
+  else if(d.m){setMeters(d.k,meters(d.k)+(d.m==='inc'?1:-1))}
   else if(d.q){
     var l=S.cart.find(function(x){return x.id===d.k});
     if(l){l.qty+=d.q==='inc'?1:-1;S.cart=S.cart.filter(function(x){return x.qty>0});saveCart();renderCart()}
