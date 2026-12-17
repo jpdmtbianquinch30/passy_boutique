@@ -1,0 +1,43 @@
+/* ============ Design tokens : thème clair (par défaut) et thème sombre ============ */
+:root{
+  color-scheme:light;
+  --font-sans:'Inter Variable','Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-display:'Fraunces Variable','Fraunces',Georgia,'Times New Roman',serif;
+
+  --bg:#FBF7EE; --bg-alt:#F3ECDB; --surface:#FFFFFF; --surface-2:#F8F3E6;
+  --ink:#14241B; --ink-soft:#2F4237; --muted:#4D5F54;
+  --line:#E3D9C2; --line-strong:#CDBF9E;
+
+  --brand:#0D5C3B; --brand-hover:#0A4A30; --brand-ink:#FFFFFF; --brand-soft:#E0EFE5;
+  --gold:#C28A1B; --gold-bright:#D9A441; --gold-soft:#F6EACB; --gold-ink:#6B4605;
+  --wa:#0B7A5C; --wa-hover:#096349; --wa-ink:#FFFFFF;
+  --danger:#B3261E;
+
+  --glass:rgba(251,247,238,.78);
+  --shadow-sm:0 1px 2px rgba(20,36,27,.06),0 2px 8px rgba(20,36,27,.05);
+  --shadow-md:0 2px 6px rgba(20,36,27,.06),0 16px 36px rgba(20,36,27,.10);
+  --shadow-lg:0 30px 80px rgba(20,36,27,.24);
+  --logo-filter:none;
+
+  --radius-sm:10px; --radius:16px; --radius-lg:28px; --radius-pill:999px;
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --header-h:68px; --tabs-h:64px;
+  --container:1200px; --gutter:clamp(16px,4vw,32px);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A130F; --bg-alt:#0F1C16; --surface:#13211A; --surface-2:#192A21;
+  --ink:#F3EFE3; --ink-soft:#DCD8CB; --muted:#AEBDB3;
+  --line:#25392F; --line-strong:#35503F;
+
+  --brand:#46C48B; --brand-hover:#63D3A0; --brand-ink:#04150C; --brand-soft:#16352A;
+  --gold:#E3B65A; --gold-bright:#F0C46A; --gold-soft:#33290F; --gold-ink:#F0CE86;
+  --wa:#2BB88C; --wa-hover:#4BCBA1; --wa-ink:#03130D;
+  --danger:#FF8A80;
+
+  --glass:rgba(10,19,15,.78);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3);
+  --shadow-md:0 2px 6px rgba(0,0,0,.4),0 16px 36px rgba(0,0,0,.45);
+  --shadow-lg:0 30px 80px rgba(0,0,0,.7);
+  --logo-filter:brightness(1.35) saturate(1.1) drop-shadow(0 0 10px rgba(227,182,90,.22));
+}

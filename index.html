@@ -1,79 +1,227 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PASSY Boutique · Broderie à la main, boubous et tissus</title>
-<meta name="description" content="PASSY Boutique : complets brodés à la main, robes et boubous, soins cheveux et tissus au mètre. Commande simple sur WhatsApp.">
-<meta name="theme-color" content="#0E4F3A">
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.className+=' js'</script></head>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PASSY Boutique · Broderies faites main, tissus au mètre</title>
+  <meta name="description" content="PASSY Boutique : complets brodés à la main pour hommes et enfants, robes et boubous, soins cheveux et 66 tissus à 1 500 FCFA le mètre. Commande simple sur WhatsApp.">
+  <meta name="theme-color" content="#FBF7EE">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Icône de l'onglet et des résultats de recherche : le logo PASSY -->
+  <link rel="icon" href="favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PASSY Boutique">
+  <meta property="og:description" content="Broderies faites main, tissus au mètre et soins cheveux. Commande sur WhatsApp.">
+  <meta property="og:image" content="og-image.jpg">
+
+  <!-- thème appliqué avant l'affichage : pas de flash blanc en mode sombre -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = JSON.parse(localStorage.getItem('passy-theme')); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t); d.classList.add('js');
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'dark' ? '#0A130F' : '#FBF7EE');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
 <body>
-<header class="top"><div class="in">
-<a class="brand" href="#" aria-label="PASSY, accueil"><img class="logo" src="assets/logo.png" alt="PASSY" width="84" height="54"></a>
-    <button type="button" class="cartbtn iconbtn" id="openContact" aria-label="Contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
-    <button type="button" class="cartbtn iconbtn" id="openCart" aria-label="Ouvrir le panier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span id="cartCount" hidden>0</span></button>
-</div></header>
-<nav class="cats" id="filters" aria-label="Catégories"></nav>
-<main>
-<div id="view-shop" class="wrap">
-<section class="hero">
-<picture><source media="(max-width:700px)" srcset="assets/banner-m.webp" width="900" height="517"><img src="assets/banner-1800.webp" alt="PASSY : complets brodés, boubous et crème cheveux" width="1800" height="600" fetchpriority="high"></picture>
-<div class="intro"><span class="eyebrow">Mode · Broderie · Tissus</span><h1>L’élégance du fait main</h1>
-<p>Complets brodés à la main, robes, boubous, soins cheveux et tissus au mètre. Choisis, puis commande en un message WhatsApp.</p>
-<div class="cta"><a class="btn gold" href="#catalogue">Voir la collection</a><a class="btn" href="#tissus">Nos tissus</a></div>
-<ul class="perks"><li>Broderie faite à la main</li><li>Commande sur WhatsApp</li><li>Wave · Orange Money</li></ul></div>
-</section>
-<div id="catalogue"></div>
-</div>
-<div id="view-tissus" class="wrap" hidden>
-<div class="thead"><h1>Tissus au mètre</h1><p>Filtre par collection, couleur et style, puis choisis ton métrage.</p><a class="back" href="#">← Retour à la boutique</a></div>
-<div class="tf" id="tfilters"></div><div class="tcount" id="tcount"></div><div class="grid" id="tgrid"></div>
-</div>
-</main>
-<footer class="sitefoot"><img src="assets/logo.png" alt="PASSY" width="84" height="54"><p>© PASSY Boutique · Commandes et contact sur WhatsApp</p></footer>
-<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.483.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-<div id="scrim" class="scrim" hidden></div>
-<aside id="cart" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-  <header>
-    <h2 id="cartTitle">Ton panier</h2>
-    <button type="button" class="x" id="closeCart" aria-label="Fermer le panier">×</button>
+  <a class="skip-link" href="#boutique">Aller à la boutique</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- écran d'ouverture -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <img class="intro__logo" src="passylogo.png" alt="" width="260" height="167">
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="#top" aria-label="PASSY, accueil">
+        <img class="brand__mark" src="assets/img/passy-embleme.png" alt="" width="44" height="37">
+        <span class="brand__name">PASSY</span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#boutique" data-action="category" data-id="hommes" data-scroll="1">Complets</a>
+        <a href="#boutique" data-action="category" data-id="femmes" data-scroll="1">Robes</a>
+        <a href="#boutique" data-action="category" data-id="cheveux" data-scroll="1">Soins</a>
+        <a href="#boutique" data-action="category" data-id="tissus" data-scroll="1">Tissus</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-action="theme" aria-label="Changer de thème (clair ou sombre)" title="Thème clair / sombre">
+          <svg class="ic ic--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+          <svg class="ic ic--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-action="contact-open" aria-label="Contact" title="Contact">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="open-cart" data-action="cart-open" aria-label="Ouvrir le panier" title="Panier">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge-count" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
   </header>
-  <div class="scroll">
-    <div id="lines"></div>
-    <div class="sum" id="sum"></div>
-    <form id="cform" class="fields" autocomplete="on">
-      <label for="c-name">Nom<input id="c-name" autocomplete="name"></label>
-      <label for="c-phone">Téléphone<input id="c-phone" inputmode="tel" autocomplete="tel"></label>
-      <label for="c-addr">Quartier ou adresse<input id="c-addr" autocomplete="street-address"></label>
-      <fieldset>
-        <legend>Paiement</legend>
-        <div class="radios">
-          <label><input type="radio" name="pay" value="Wave" checked> Wave</label>
-          <label><input type="radio" name="pay" value="Orange Money"> Orange Money</label>
-          <label><input type="radio" name="pay" value="À la livraison"> À la livraison</label>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero__blob hero__blob--a" aria-hidden="true"></span>
+      <span class="hero__blob hero__blob--b" aria-hidden="true"></span>
+      <div class="container">
+        <img class="hero__logo" src="passylogo.png" alt="" width="420" height="269" aria-hidden="true">
+        <div class="hero__text">
+          <p class="eyebrow" data-anim style="--d:0">Couture · Broderie · Soins</p>
+          <h1 id="hero-title" data-anim style="--d:1">Broderies <em>faites main</em>, tissus au mètre.</h1>
+          <svg class="hero__thread" viewBox="0 0 360 20" preserveAspectRatio="none" aria-hidden="true" data-anim style="--d:2"><path pathLength="1" d="M2 12 C 50 2, 100 22, 160 10 S 280 4, 358 12"/></svg>
+          <p class="lead" data-anim style="--d:3">Complets pour hommes et enfants, robes et boubous brodés, crèmes pour les cheveux et un grand choix de tissus. Tu choisis, on confirme tout sur WhatsApp.</p>
+          <div class="hero__cta" data-anim style="--d:4">
+            <a class="btn btn--primary" href="#boutique" data-action="category" data-id="hommes" data-scroll="1">Découvrir les complets</a>
+            <a class="btn" href="#boutique" data-action="category" data-id="tissus" data-scroll="1">Choisir un tissu</a>
+          </div>
+          <ul class="hero__facts" data-anim style="--d:5">
+            <li class="fact"><strong data-count="66">66</strong><span>tissus à choisir</span></li>
+            <li class="fact"><strong>1 500</strong><span>FCFA le mètre de tissu</span></li>
+            <li class="fact"><strong>100 %</strong><span>broderie faite à la main</span></li>
+          </ul>
         </div>
-      </fieldset>
-      <label for="c-note">Précisions<textarea id="c-note" rows="2" placeholder="Taille, couleur, délai souhaité"></textarea></label>
-    </form>
-    <label for="msg">Message qui sera envoyé<textarea id="msg" rows="8" readonly></textarea></label>
+        <figure class="hero__media" data-reveal>
+          <div class="hero__frame"><img id="hero-img" src="passybanner.jpg" alt="Vitrine PASSY : complet brodé bleu marine, robes brodées bleu ciel et rose, tissus et crème cheveux" width="1800" height="600" fetchpriority="high"></div>
+          <span class="hero__badge hero__badge--a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Fait main</span>
+          <span class="hero__badge hero__badge--b">Commande sur WhatsApp</span>
+        </figure>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Broderies faites main</span><span class="marquee__item">Tissus dès 1 500 FCFA le mètre</span><span class="marquee__item">Complets hommes et enfants</span><span class="marquee__item">Robes et boubous brodés</span><span class="marquee__item">Crèmes cheveux PASSY</span><span class="marquee__item">Commande simple sur WhatsApp</span>
+        <span class="marquee__item">Broderies faites main</span><span class="marquee__item">Tissus dès 1 500 FCFA le mètre</span><span class="marquee__item">Complets hommes et enfants</span><span class="marquee__item">Robes et boubous brodés</span><span class="marquee__item">Crèmes cheveux PASSY</span><span class="marquee__item">Commande simple sur WhatsApp</span>
+      </div>
+    </div>
+
+    <section id="boutique" aria-label="Boutique">
+      <div class="tabs"><div class="container"><div class="tabs__row" id="tabs-row" role="group" aria-label="Catégories"></div></div></div>
+      <div class="container shop"><div id="catalogue"></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <img class="footer__logo" src="passylogo.png" alt="PASSY" width="150" height="96" loading="lazy">
+          <p class="muted" style="margin-top:12px;max-width:34ch">Broderies faites main, tissus au mètre et soins cheveux.</p>
+        </div>
+        <div class="footer__col">
+          <h3>Boutique</h3>
+          <ul>
+            <li><a href="#boutique" data-action="category" data-id="hommes" data-scroll="1">Complets hommes</a></li>
+            <li><a href="#boutique" data-action="category" data-id="enfants" data-scroll="1">Complet enfant</a></li>
+            <li><a href="#boutique" data-action="category" data-id="femmes" data-scroll="1">Robes et boubous</a></li>
+            <li><a href="#boutique" data-action="category" data-id="tissus" data-scroll="1">Tissus au mètre</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="https://wa.me/221707672792" target="_blank" rel="noopener">WhatsApp +221 70 767 27 92</a></li>
+            <li><a href="mailto:passybeauty73@gmail.com">passybeauty73@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__legal">© 2026 PASSY Boutique. Prix en FCFA. Disponibilité et livraison confirmées sur WhatsApp.</p>
+    </div>
+  </footer>
+
+  <!-- fiche détail -->
+  <div class="overlay overlay--center" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="overlay__scrim"></div>
+    <div class="panel panel--detail">
+      <button type="button" class="icon-btn panel__close" data-action="detail-close" aria-label="Fermer la fiche"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      <div class="detail" id="detail-body"></div>
+    </div>
   </div>
-  <div class="foot">
-    <a id="wa" class="btn primary" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
-    <button type="button" class="btn" id="copy">Copier le message</button>
-    <button type="button" class="link" id="clear">Vider le panier</button>
+
+  <!-- panier -->
+  <aside class="overlay overlay--drawer" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="overlay__scrim"></div>
+    <div class="panel panel--drawer">
+      <div class="drawer__head"><h2 id="cart-title">Ton panier</h2>
+        <button type="button" class="icon-btn" data-action="cart-close" aria-label="Fermer le panier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+      <div class="drawer__body">
+        <div id="cart-lines" class="fields"></div>
+        <div class="sum" id="cart-sum"></div>
+        <form id="cart-form" class="fields" autocomplete="on" onsubmit="return false">
+          <label class="field" for="c-name">Nom<input type="text" id="c-name" autocomplete="name"></label>
+          <label class="field" for="c-phone">Téléphone<input type="tel" id="c-phone" inputmode="tel" autocomplete="tel"></label>
+          <label class="field" for="c-addr">Quartier ou adresse<input type="text" id="c-addr" autocomplete="street-address"></label>
+          <fieldset><legend>Paiement</legend>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="pay" value="Wave" checked><span>Wave</span></label>
+              <label class="radio"><input type="radio" name="pay" value="Orange Money"><span>Orange Money</span></label>
+              <label class="radio"><input type="radio" name="pay" value="À la livraison"><span>À la livraison</span></label>
+            </div>
+          </fieldset>
+          <label class="field" for="c-note">Précisions<textarea id="c-note" rows="2" placeholder="Taille, couleur, délai souhaité"></textarea></label>
+        </form>
+        <label class="field" for="cart-msg">Message qui sera envoyé<textarea id="cart-msg" rows="8" readonly></textarea></label>
+      </div>
+      <div class="drawer__foot">
+        <a id="cart-send" class="btn btn--wa btn--block" target="_blank" rel="noopener" aria-disabled="true"><svg class="ic ic--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.483.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Envoyer sur WhatsApp</a>
+        <button type="button" class="btn btn--block" id="cart-copy" data-action="cart-copy">Copier le message</button>
+        <button type="button" class="link-btn" data-action="cart-clear">Vider le panier</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- contact -->
+  <div class="overlay overlay--center" id="contact" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <div class="overlay__scrim"></div>
+    <div class="panel panel--contact">
+      <button type="button" class="icon-btn panel__close" data-action="contact-close" aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      <h2 id="contact-title" style="margin-bottom:12px">Contact</h2>
+      <div id="contact-body"></div>
+    </div>
   </div>
-</aside>
-<div id="detail" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-  <div class="sheet">
-    <button type="button" class="x close" id="closeDetail" aria-label="Fermer la fiche">×</button>
-    <div class="d-grid" id="detailBody"></div>
-  </div>
-</div>
-<div id="contact" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="contactTitle"><div class="sheet cs"><button type="button" class="x close" id="closeContact" aria-label="Fermer">×</button><h2 id="contactTitle">Contact</h2><div id="contactBody"></div></div></div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
-</body></html>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/emitter.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/router.js"></script>
+  <script src="js/data/catalog.js"></script>
+  <script src="js/data/fabrics.js"></script>
+  <script src="js/services/catalog.js"></script>
+  <script src="js/services/cart.js"></script>
+  <script src="js/services/meters.js"></script>
+  <script src="js/services/messages.js"></script>
+  <script src="js/services/theme.js"></script>
+  <script src="js/ui/icons.js"></script>
+  <script src="js/ui/overlay.js"></script>
+  <script src="js/ui/feedback.js"></script>
+  <script src="js/ui/reveal.js"></script>
+  <script src="js/ui/cards.js"></script>
+  <script src="js/ui/fabricFilters.js"></script>
+  <script src="js/ui/shop.js"></script>
+  <script src="js/ui/detail.js"></script>
+  <script src="js/ui/cartDrawer.js"></script>
+  <script src="js/ui/contact.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
